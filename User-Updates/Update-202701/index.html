@@ -6561,10 +6561,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#software-stacks-after-the-update" class="md-nav__link">
+  <a href="#new-software-stacks-after-the-update" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Software stacks after the update
+        New software stacks after the update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-about-the-older-software-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What about the older software stacks?
       
     </span>
   </a>
@@ -6631,7 +6642,7 @@ Though all use compatible ROCm&trade; versions, it is not clear yet if their RCC
 Users are advised to move to the newer versions of the containers as they will be the ones 
 that will receive an equivalent version on the updated system should communication in the 
 current containers no longer function properly.</p>
-<h2 id="software-stacks-after-the-update">Software stacks after the update<a class="headerlink" href="#software-stacks-after-the-update" title="Permanent link">&para;</a></h2>
+<h2 id="new-software-stacks-after-the-update">New software stacks after the update<a class="headerlink" href="#new-software-stacks-after-the-update" title="Permanent link">&para;</a></h2>
 <p>The default version of the HPE Cray Programming Environment after the January 2027 update is 26.03. 
 This is also the last version of the CPE in this form that HPE will ever produce and hence we expect
 to carry it on till the end of the life of LUMI.</p>
@@ -6701,6 +6712,125 @@ currently provide a preview of these stacks:</p>
 </li>
 </ul>
 </div>
+<h2 id="what-about-the-older-software-stacks">What about the older software stacks?<a class="headerlink" href="#what-about-the-older-software-stacks" title="Permanent link">&para;</a></h2>
+<p>23.09 and 24.03 are very old versions of the HPE Cray Programming Environment. 
+They were already unsupported after the January 2026 update and have now been completely removed.
+They are for versions of ROCm&trade; that are no longer compatible with the system, and some toolchains
+already had MPI issues before the update.</p>
+<p>With 25.03 and 25.09, the situation is a bit more complicated:</p>
+<ul>
+<li>
+<p>25.03 is really designed for ROCm&trade; 6.2, but we ran it on the system with ROCm&trade; 6.3.
+    That went fine for most users, but some codes had issues and needed to revert to ROCm&trade; 6.2
+    via a module LUST provided.</p>
+<p>Programs that needed that fallback are unlikely to still work. Other programs may or may not
+still work. We have provided a replacement in the software stacks (in <code>CrayEnv</code> and 
+<code>LUMI/25.03 partiton/G</code>) for the <code>rocm/6.3.4</code> module as that is not longer in its usual place
+in <code>/opt/rocm-6.3.4</code>.</p>
+</li>
+<li>
+<p>25.09 is designed for ROCm&trade; 6.4. Therefore we already used a LUST-installed <code>rocm/6.4.4</code> 
+    module which is on the system as before.</p>
+</li>
+</ul>
+<p>The other crucial component that often fails after an update, is the MPI library. This library can
+introduce issues in three different ways:</p>
+<ol>
+<li>
+<p>The MPI library talks to libfabric and other components in the network stack. The network stack
+    has been upgraded, so older MPI libraries may fail to work properly on the new network stack.</p>
+<p>LUST has not yet had the opportunity to test this at scale.</p>
+</li>
+<li>
+<p>The MPI library talks to the xpmem libraries on the system. This library, and the matching Linux kernel
+    module, have also been upgraded which may result in issues.</p>
+<p>LUST has not yet had the opportunity to test this at scale.</p>
+</li>
+<li>
+<p>For applications compiled with GPU support (the <code>rocm</code> module loaded), the MPI library uses a component
+    called the GPU Transfer Library or GTL. This component is the <code>libmpi_gtl_hsa.so</code> library which in 
+    turn links to <code>libamdhip64.so.6</code> for a GTL built for ROCm&trade; 6.x but 
+    <code>libamdhip64.so.7</code> for a GTL built for ROCm&trade; 7.x. </p>
+<p>Code compiled with the 25.03 or 25.09 programming environments should use an MPI library that uses a GTL
+that links to the ROCm(t,) 6.x libraries, as otherwise you risk loading two different versions of <code>libamdhip64.so</code>
+in the application which may cause serious issues at runtime.</p>
+</li>
+</ol>
+<p>Given ABI compatibility between MPICH-based libraries, the first two points in this list encourage to 
+use the newest MPI implementation available as that is tuned for the current libfabric and xpmem libraries.
+However, for GPU applications point 3 forces to stick to older versions compatible with the ROCm&trade; version
+that is used to build the application.</p>
+<p>HPE also does not have a single MPI library for all compilers. Even though the binary interface is the same 
+for all MPICH libraries on LUMI (with newer ones being a superset of older ones), they may still interfere 
+with the runtime libraries of the compiler and hence HPE provides libraries compiled with each compiler family
+with a different name. For the GNU compilers the situation is even more complex as they have changed name 
+depending on which group of versions they were meant for, while HPE is no longer doing that for 26.03. 
+So the MPI libraries for <code>PrgEnv-gnu</code>/<code>cpeGNU</code> in 25.03 and 25.09 were <code>libmpi_gnu_123.so</code> (supporting GCC 12.3
+and above) while the one for 26.03 is simply <code>libmpi_gnu.so</code> (and similar naming conventions for other 
+the Fortran interface library). In fact, other libraries in the PE may also have different names and 
+even different ABI version expressed as a number after <code>.so</code> for the same compiler.</p>
+<p>Combine this with what is explained in one of the last slides of the CPE lecture of our regular intro course,
+<a href="https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/102-CPE/#warning-1-you-do-not-always-get-what-you-expect">"Warning 1: You do not always get what you expect...</a>,
+you can see that the perfect storm is brewing and that the advice on how to run older code, will not be easy.</p>
+<p>We need to distinguish between code compiled for LUMI-C or the large memory nodes without the ROCm&trade; module 
+(<code>partition/C</code> and <code>partition/L</code> in ) and code compiled with (<code>partition/G</code> in the LUMI stacks):</p>
+<ul>
+<li>
+<p>Code compiled without ROCm&trade; support:</p>
+<ul>
+<li>
+<p>In principle the default libraries should work.</p>
+<ul>
+<li>
+<p>For <code>PrgEnv-cray</code>/<code>cpeCray</code> and <code>PrgEnv-aocc</code>/<code>cpeAOCC</code>, the default libraries are 
+    the MPI libraries from Cray MPICH 9.1.0, the Cray MPICH version of 26.03.</p>
+</li>
+<li>
+<p>For <code>PrgEnv-gnu</code>/<code>cpeGNU</code>, the situation is a bit more complex as there was a change
+    of the library name between 25.09 and 26.03.</p>
+<ul>
+<li>
+<p>For programs compiled with 25.03 or 25.09, the default libraries are the ones from
+    <strong><em>TOCHECK AS THIS MAY HAVE CHANGED</em></strong> Cray MPICH 8.1.32, the MPI version of 
+    25.03.</p>
+<p>Unfortunately, these are not tested by HPE with the current libfabric and xpmem
+libraries, so problems cannot be entirely excluded and further testing is required.</p>
+<p>Should MPI not work properly, the only thing that can be done is to recompile with
+26.03. As the version of the GNU compiler remained the same as in 25.03 and 25.09,
+this should not pose major issues, though some of the dependencies in the LUMI stacks
+have of course been updated to newer versions.</p>
+</li>
+<li>
+<p>Only programs compiled with 26.03 (which includes programs compiled in <code>LUMI/26.04</code>)
+    will also use the MPI libraries from Cray MPICH 9.1.0, so from 26.03.</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>You can always run with the exact libraries meant for each toolchain by (re-)loading
+    <code>lumi-CrayPath</code> after loading all modules, something you already had to do for 25.09 before
+    the system update, or any of the other tricks explained in the
+    <a href="https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/102-CPE/#warning-1-you-do-not-always-get-what-you-expect">"Warning 1: You do not always get what you expect...</a> slide above.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Code compiled with ROCm&trade; support:</p>
+<p>The situation is now more complicated. MPI-based compiled with 25.03 or 25.09 cannot run with the
+GTL library from 26.03, which is the default GTL library on the system. Running in this configuration
+is already known to produce memory allocation-related errors, but other issues may also occur.</p>
+<p>So for code compiled in 25.03 or 26.03 with a <code>rocm</code> module loaded, users should always (e-)load 
+<code>lumi-CrayPath</code> after loading all other modules or use any of the equivalent tricks.</p>
+<p>Only time will tell if the MPI library that is used that way is also fully compatible with the current
+libfabric and xpmem libraries. When LUMI came online after the system maintenance, the LUMI User Support Team
+had not yet had the opportunity to run any test at scale.</p>
+</li>
+</ul>
+<p>Note that as we have no upstream support anymore for 25.03 and 25.09, the default answer when something does not
+work anymore, will be to first try with 26.03, and also to switch to a newer version of your application if it
+does not compile with the newest compilers.</p>
 
 
 

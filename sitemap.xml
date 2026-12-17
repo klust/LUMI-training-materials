@@ -393,7 +393,23 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20240502/index.links.noGit/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20240502/index.noLinks.noGit/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20240502/schedule.links.noGit/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20240502/schedule/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20240502/schedule.noLinks.noGit/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
@@ -1162,6 +1178,10 @@
     </url>
     <url>
          <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/202-Binding/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/203-Lustre-Kurt.noGit/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
@@ -2513,6 +2533,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/EasyBuild-20270303/TODO/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/EasyBuild-CSC-20220509/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -2905,6 +2929,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/User-Coffee-Breaks/zever.noGit/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/User-Updates/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -3218,6 +3246,14 @@
     </url>
     <url>
          <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/ai-20250204/extra_11_Coupling/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/ai-20250204/feedback.noGit/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://lumi-supercomputer.github.io/LUMI-training-materials/ai-20250204/remarks.noGit/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
