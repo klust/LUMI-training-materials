@@ -27,7 +27,7 @@
     
     
       
-        <title>Expected changes during the January 2027 maintenance - LUMI training materials</title>
+        <title>Changes after the January 2027 maintenance - LUMI training materials</title>
       
     
     
@@ -149,7 +149,7 @@
 
   
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="LUMI training materials - Expected changes during the January 2027 maintenance" />
+  <meta property="og:title" content="LUMI training materials - Changes after the January 2027 maintenance" />
   <meta property="og:description" content="None" />
   <meta property="og:url" content="https://lumi-supercomputer.github.io/LUMI-training-materials/User-Updates/Update-202701/" />
   <meta property="og:image" content="https://lumi-supercomputer.github.io/LUMI-training-materials/assets/images/banner.png" />
@@ -161,7 +161,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@LUMIhpc" />
   <meta name="twitter:creator" content="@LUMIhpc" />
-  <meta name="twitter:title" content="LUMI training materials - Expected changes during the January 2027 maintenance" />
+  <meta name="twitter:title" content="LUMI training materials - Changes after the January 2027 maintenance" />
   <meta name="twitter:description" content="None" />
   <meta name="twitter:image" content="https://lumi-supercomputer.github.io/LUMI-training-materials/assets/images/banner.png" />
 
@@ -223,7 +223,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#expected-changes-during-the-january-2027-maintenance" class="md-skip">
+        <a href="#changes-after-the-january-2027-maintenance" class="md-skip">
           Skip to content
         </a>
       
@@ -280,7 +280,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Expected changes during the January 2027 maintenance
+              Changes after the January 2027 maintenance
             
           </span>
         </div>
@@ -6561,6 +6561,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#changes-in-short" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes in short
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#new-software-stacks-after-the-update" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6599,8 +6610,9 @@
 
 
 
-<h1 id="expected-changes-during-the-january-2027-maintenance">Expected changes during the January 2027 maintenance<a class="headerlink" href="#expected-changes-during-the-january-2027-maintenance" title="Permanent link">&para;</a></h1>
-<p>Significant parts of the system software will be updated in order to get a more stable and up-to-date system after the maintenance break.</p>
+<h1 id="changes-after-the-january-2027-maintenance">Changes after the January 2027 maintenance<a class="headerlink" href="#changes-after-the-january-2027-maintenance" title="Permanent link">&para;</a></h1>
+<h2 id="changes-in-short">Changes in short<a class="headerlink" href="#changes-in-short" title="Permanent link">&para;</a></h2>
+<p>Significant parts of the system software have been updated in order to get a more stable and up-to-date system after the maintenance break, able to support future security updates.</p>
 <ul>
 <li>
 <p>The operating system is now SUSE Enterprise Linux 15 SP7 on the login nodes
@@ -6608,40 +6620,49 @@
     compute nodes.</p>
 </li>
 <li>
-<p>Slurm will be upgraded to a more recent version.</p>
+<p>Slurm has been upgraded to a version 26.05.6.</p>
 </li>
 <li>
-<p>The Slingshot host software will be updated.</p>
+<p>The Slingshot host software has been updated, including a newer libfabric version.</p>
 </li>
 <li>
-<p>The system-installed version of ROCm&trade; will be 7.2.4 with corresponding driver.</p>
+<p>The system-installed version of ROCm&trade; is 7.2.4 with corresponding driver
+    from the 30.30 series, which is 
+    <a href="https://instinct.docs.amd.com/projects/amdgpu-docs/en/latest/compatibility/compatibility-matrix.html">compatible with ROCm&trade; 6.3.x till 10.2.0</a>,
+    and maybe even more future versions but as these are not released yet, no 
+    information is available.</p>
+<p>Note that any future driver update, should there be another driver update, will
+break compatibility with all versions prior to ROCm&trade; 7.0.</p>
 </li>
 <li>
-<p>The default programming environment will be 26.03, which fully supports ROCm&trade; 7.</p>
+<p>The default programming environment is 26.03, which fully supports ROCm&trade; 7.</p>
 <p>As the 26.03 programming environment is not fully compatible with the new generation
 flang Fortran compiler, we will build LUMI toolchains using a LUST-installed <code>rocm/7.0.3</code>
 module where it was possible to replace the new generation flang compiler with the 
-classic flang compiler.</p>
+classic flang compiler. This is discussed <a href="#new-software-stacks-after-the-update">further below in this document</a>.</p>
 <p>The Cray compilers in 25.03 are based on clang/LLVM 21. 
-GCC will remain at a 14.x version, and AOCC will be upgraded to 5.2.0.</p>
+The GCC version for the 26.03 version of the programming environment is still 14.3.0, 
+and AOCC has been upgraded to 5.2.0 which is just a minor bug fix release of 5.0.0 and
+still based on the same version of clang and classic flang (the 17 series).</p>
 </li>
 </ul>
 <p>As part of the update, older versions of the Programming Environment that are not fully functional anymore 
-will be removed from the system. <em>In this update, versions 23.09 and 24.03 will be removed,</em> 
-as will older versions of AOCC (3.2 and 4.1) and of gcc (12 and 13) as they correspond to those programming environments. 
-In principle, it is possible to recover those versions via CPE containers, but their matching ROCm&trade; versions are 
+have been removed from the system. <em>In this update, versions 23.09 and 24.03 have been removed,</em> 
+as are older versions of AOCC (3.2 and 4.1) and of gcc (12 and 13) as they correspond to those programming environments. 
+In principle, it is possible to recover those Cray Programming Environment versions via CPE containers, 
+but their matching ROCm&trade; versions are 
 unsupported and will likely not be fully functional and MPI and RCCL may also fail so 
 the LUST will not be able to support you with issues.</p>
-<p>Our recommendation is to now already switch to 25.03 or 25.09, or 
-even consider testing with the <a href="https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/c/ccpe/">ccpe/26.03 containers</a> 
-if you are keen on testing if your code still compiles. See also in the section on
-software stacks below.</p>
+<p>Note that 26.03 is the only version we can fully support, so users are recommended to move on to these
+versions and any advice from the support team if something does not work, will be to try using that version
+first. 
+We <a href="#what-about-the-older-software-stacks">discuss below</a> how you might still be able to run software
+compiled with 25.03 or 25.09.</p>
 <p>For users of AI software, the containers that were provided in the CSC software stack or via 
-<code>/appl/local/containers</code> will no longer work and users should switch to the LUMI AI Factory containers. 
-Though all use compatible ROCm&trade; versions, it is not clear yet if their RCCL plugin will need to be updated.
-Users are advised to move to the newer versions of the containers as they will be the ones 
-that will receive an equivalent version on the updated system should communication in the 
-current containers no longer function properly.</p>
+<code>/appl/local/containers</code> will no longer work and users should switch to the most recent versions of the LUMI AI Factory containers. 
+Though all use compatible ROCm&trade; versions, it is at this point not clear yet if their RCCL plugin will need to be updated,
+so use with caution initially. You may have to wait for updated versions and hence may have to rebuild your own containers
+or virtual environments built on top of them.</p>
 <h2 id="new-software-stacks-after-the-update">New software stacks after the update<a class="headerlink" href="#new-software-stacks-after-the-update" title="Permanent link">&para;</a></h2>
 <p>The default version of the HPE Cray Programming Environment after the January 2027 update is 26.03. 
 This is also the last version of the CPE in this form that HPE will ever produce and hence we expect
@@ -6820,7 +6841,7 @@ have of course been updated to newer versions.</p>
 <p>Code compiled with ROCm&trade; support:</p>
 <p>The situation is now more complicated. MPI-based compiled with 25.03 or 25.09 cannot run with the
 GTL library from 26.03, which is the default GTL library on the system. Running in this configuration
-is already known to produce memory allocation-related errors, but other issues may also occur.</p>
+is already known to produce memory allocation-related errors and ultimately segfaults.</p>
 <p>So for code compiled in 25.03 or 26.03 with a <code>rocm</code> module loaded, users should always (e-)load 
 <code>lumi-CrayPath</code> after loading all other modules or use any of the equivalent tricks.</p>
 <p>Only time will tell if the MPI library that is used that way is also fully compatible with the current
@@ -6831,6 +6852,14 @@ had not yet had the opportunity to run any test at scale.</p>
 <p>Note that as we have no upstream support anymore for 25.03 and 25.09, the default answer when something does not
 work anymore, will be to first try with 26.03, and also to switch to a newer version of your application if it
 does not compile with the newest compilers.</p>
+<!--
+Very complicated for GPU:
+
+-   cpeAMD: Default libraries cause segfaults in gpu_check, lumi-CrayPath works.
+-   cpeCray: Default libraries actually work strangely enough and there is no sign of linking libamdhip64.so.7.
+-   cpeGNU: Default libraries cause segfaults, and in this case the MPI library from 8.1.32 is used but the
+    GTL from 26.03, while lumi-CrayPath works.
+-->
 
 
 
